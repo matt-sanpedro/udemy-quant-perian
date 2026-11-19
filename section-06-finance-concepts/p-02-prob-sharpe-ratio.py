@@ -10,8 +10,8 @@ Kurtosis: measurement in financial analysis to gauge an investment's risk of pri
     - measures distribution tails relative to the center
     - three types: 
         1. mesokurtic: normal
-        2. leptokurtic: high risk
-        3. platykurtic: low risk
+        2. leptokurtic: high risk (high peak and fat tails)
+        3. platykurtic: low risk (flat peak and thin tails)
     - accesses tail risk, or risk of extreme price swings in investments
     - positive excess kurtosis suggests high risk (possible large gains/losses)
 
