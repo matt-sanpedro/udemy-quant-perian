@@ -4,7 +4,7 @@ Probabilistic Sharpe Ratio (PSR):
     - enables reporting example of: 95% chance of SR of 1.6
     - in 2000, "The Sharpe Ratio Efficient Frontier" (David Bailey and Marcos Lopes de Prado)
     - analyzes the Sharpe Ratio with skew and kurtosis measurements
-    - calculates Sharpe Ratio in probabistic terms 
+    - calculates Sharpe Ratio in probabilistic terms 
 
 Kurtosis: measurement in financial analysis to gauge an investment's risk of price volatility
     - measures distribution tails relative to the center
@@ -15,7 +15,7 @@ Kurtosis: measurement in financial analysis to gauge an investment's risk of pri
     - accesses tail risk, or risk of extreme price swings in investments
     - positive excess kurtosis suggests high risk (possible large gains/losses)
 
-Skewness: measure of asymmetry of the probabistic distribution
+Skewness: measure of asymmetry of the probabilistic distribution
 
 Use cases:
     - conduct/design trading algorithms on QuantConnect
