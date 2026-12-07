@@ -20,9 +20,11 @@ Skewness: measure of asymmetry of the probabilistic distribution
 Use cases:
     - conduct/design trading algorithms on QuantConnect
     - evaluate performance
+    - cumulative distribution function (CDF) is always non-decreasing
 
 Resources:
     - Excel calculation example: https://www.youtube.com/watch?v=yKPNjru2Ry4
+    - Introduction to Cumulative Distribution Function (CDF): https://www.probabilitycourse.com/videos/chapter3/video3_5.php
 '''
 import scipy.stats
 import os
@@ -38,11 +40,17 @@ def compute_sharpe_ratio(df, risk_free_return=0):
 def compute_psr(df, benckmark=0):
     sr = compute_sharpe_ratio(df)
     skew = scipy.stats.skew(df['Daily Return'])
+    # fisher=True: subtract 3 from the result to get excess kurtosis
     kurtosis = scipy.stats.kurtosis(df['Daily Return'], fisher=True)
     n = len(df)
 
     sigma_sr = ( (1/(n-1)) * (1 + 0.5*sr**2 + skew*sr + (kurtosis/4)*sr**2) )**0.5
+    # ratio represents how far the estimated Sharpe ratio is from the
+    # benchmark, measured in estimated standard deviations:
     ratio = (sr-benckmark)/sigma_sr
+    # result is assigned to psr and is a probability between 0 and 1. 
+    # For example, psr = 0.95 indicates an estimated 95% probability that
+    # the true Sharpe ratio exceeds the selected benchmark
     psr = scipy.stats.norm.cdf(ratio)
     return psr
 
@@ -56,4 +64,4 @@ df = df.dropna(subset=['Daily Return']).copy()
 print(df)
 
 psr_aapl = compute_psr(df)
-print(psr_aapl)
+print(f'Daily PSR for AAPL: {psr_aapl}\nAnnualized PSR for AAPL: {psr_aapl*(252**0.5)}')
