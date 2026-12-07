@@ -41,6 +41,7 @@ This is safer and clearer than relying on pandas’ internal memory behavior.
 '''
 for i, df in enumerate(frames):
     df['Daily Return'] = df['Adj Close'].pct_change(1)
+    print('DAILY RETURN [Before dropna]\n{}'.format(frames[i]['Daily Return']))
     # Drop only rows where the new Daily Return is missing.
     # A single call is enough; `dropna()` on the whole frame is broader than needed.
     frames[i] = df.dropna(subset=['Daily Return']).copy()
